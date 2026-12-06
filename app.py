@@ -22,10 +22,14 @@ def smart_local_scan(text):
             reasons.append("Suspicious or shortened domain extension detected.")
             
     # Check Scam Keywords
-    scam_words = ["lottery", "won", "winner", "prize", "otp", "kyc", "bank account", "blocked", "urgent", "claim", "free money", "lakh", "crore", "click here"]
+    scam_words = ["lottery", "won", "winner", "prize", "otp", "kyc", "bank account", "blocked",
+        "urgent", "claim", "free money", "lakh", "crore", "click here", "fedex",
+        "courier", "parcel", "customs", "illegal", "police", "arrest", "warrant",
+        "skype", "cbi", "trai", "aadhaar", "pan card", "suspended", "verify now",
+        "part time job", "work from home", "telegram task", "refund"]
     found_words = [w for w in scam_words if w in text_lower]
     if found_words:
-        score += min(len(found_words) * 20, 60)
+        score += min(len(found_words) * 25, 85)
         reasons.append(f"High-risk scam keywords found: {', '.join(found_words[:4])}")
         
     score = min(score, 98)
