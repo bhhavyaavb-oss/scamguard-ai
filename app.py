@@ -3,7 +3,7 @@ import requests
 import re
 
 # 1. OpenRouter API Key
-API_KEY = "st.secrets.get("OPENROUTER_API_KEY","")
+API_KEY = st.secrets.get("OPENROUTER_API_KEY","")
 
 # 2. Built-in Smart Cybersecurity Scanner (Backup + Instant Analysis)
 def smart_local_scan(text):
